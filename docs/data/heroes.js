@@ -2388,6 +2388,37 @@ const heroes = {
       },
     }
   },
+  mediator_kawerik: {
+    name: 'Guardian Angel Euphemia',
+    element: element.dark,
+    classType: classType.warrior,
+    baseAtk: 816,
+    baseHP: 5850,
+    baseDef: 620,
+    form: [elements.caster_max_hp, elements.caster_hp_increase],
+    skills: {
+      s1: {
+        hpScaling: true,
+        rate: 1,
+        pow: 1,
+        flat: () => 0.04 * elements.caster_max_hp.value(),
+        flatTip: () => ({ caster_max_hp: 4 }),
+        enhance: [0.05, 0, 0.05, 0, 0.1, 0.1],
+        single: true,
+      },
+      s2: {
+        hpScaling: true,
+        noCrit: true,
+        rate: 0.75,
+        pow: 1,
+        flat: () => 0.09 * elements.caster_max_hp.value(),
+        flatTip: () => ({ caster_max_hp: 9 }),
+        enhance: [0.05, 0, 0, 0, 0.1, 0.15],
+        penetrate: () => 1.0,
+        single: true,
+      }
+    }
+  },
   last_rider_krau: {
     name: 'Guardian Ariel',
     element: element.light,
