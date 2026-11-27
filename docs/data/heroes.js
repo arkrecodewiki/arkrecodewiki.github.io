@@ -2019,6 +2019,34 @@ const heroes = {
       },
     }
   },
+  politis: {
+    name: 'Everdream Clara',
+    element: element.fire,
+    classType: classType.mage,
+    baseAtk: 961,
+    baseHP: 4152,
+    baseDef: 683,
+    skills: {
+      s1: {
+        rate: 1,
+        pow: 1,
+        enhance: [0.05, 0, 0.1, 0, 0.15],
+        single: true,
+      },
+      s2: {
+        rate: 0.9,
+        pow: 1,
+        enhance: [0.05, 0.05, 0.05, 0.05, 0.1],
+        aoe: true,
+      },
+      s3: {
+        rate: 1,
+        pow: 1.1,
+        enhance: [0.05, 0, 0, 0, 0.15],
+        aoe: true,
+      },
+    }
+  },
   martial_artist_ken: {
     name: 'Felicia',
     element: element.dark,
@@ -2598,6 +2626,31 @@ const heroes = {
         enhance: [0.05, 0.05, 0, 0.1, 0.1],
         single: true,
       },
+    }
+  },
+  astromancer_elena: {
+    name: 'Hope',
+    element: element.light,
+    classType: classType.ranger,
+    baseAtk: 853,
+    baseHP: 5082,
+    baseDef: 564,
+    form: [elements.target_has_debuff, elements.caster_has_stars_blessing],
+    skills: {
+      s1: {
+        rate: 1,
+        pow: 0.9,
+        mult: () => elements.target_has_debuff.value() ? 1.2 : 1,
+        multTip: () => ({ target_has_debuff: 20 }),
+        enhance: [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.1],
+        single: true,
+      },
+      s3: {
+        rate: 1.1,
+        pow: 0.9,
+        enhance: [0.05, 0.05, 0, 0.05, 0.05, 0.1, 0.1],
+        aoe: true,
+      }
     }
   },
   nemunas: {
@@ -5963,6 +6016,43 @@ seaside_bellona: {
         enhance: [0.05, 0.05, 0, 0.1, 0.15],
         single: true,
       }
+    }
+  },
+  taeyou: {
+    name: 'Vernal Hope Ingloroe',
+    element: element.ice,
+    classType: classType.warrior,
+    baseAtk: 1013,
+    baseHP: 4920,
+    baseDef: 617,
+    form: [elements.caster_speed, elements.caster_enrage],
+    skills: {
+      s1: {
+        spdScaling: true,
+        soulburn: true,
+        rate: (sb) => sb ? 1.65 : 0.98,
+        pow: 0.9,
+        mult: () => 1 + elements.caster_speed.value() * 0.00081,
+        multTip: () => ({ caster_speed: 0.081 }),
+        enhance: [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.1],
+        single: true,
+      },
+      s1_extra: {
+        spdScaling: true,
+        name: infoLabel('s1_extra_attack'),
+        rate: 1.2,
+        pow: 1.3,
+        mult: () => 1 + elements.caster_speed.value() * 0.00081,
+        multTip: () => ({ caster_speed: 0.081 }),
+        isExtra: true,
+        single: true,
+      },
+      s3: {
+        rate: 1,
+        pow: 0.9,
+        enhance: [0.05, 0.05, 0, 0.05, 0.05, 0.1, 0.1],
+        aoe: true,
+      },
     }
   },
   roy_mustang: {
