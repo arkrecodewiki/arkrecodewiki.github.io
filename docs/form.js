@@ -302,6 +302,15 @@ const elements = {
     value: () => Number(document.getElementById('target-bomb-detonate').value),
     icon: './assets/debuffs/bomb-debuff.png'
   },
+  caster_has_barrier: {
+    ref: 'caster_has_barrier',
+    id: 'caster-has-barrier',
+    label: 'Caster has Shield',
+    type: 'checkbox',
+    default: true,
+    value: () => document.getElementById('caster-has-barrier').checked,
+    icon: './assets/buffs/barrier-buff.png'
+  },
   caster_max_hp: {
     ref: 'caster_max_hp',
     id: 'caster-max-hp',
@@ -554,7 +563,7 @@ const elements = {
   caster_has_flame_alchemist: {
     ref: 'caster_has_flame_alchemist',
     id: 'caster-has-flame-alchemist',
-    label: 'Caster has Flame Alchemist',
+    label: 'Caster has Wanderer',
     type: 'checkbox',
     value: () => document.getElementById('caster-has-flame-alchemist').checked,
     icon: './assets/buffs/flame-alchemist-buff.png'

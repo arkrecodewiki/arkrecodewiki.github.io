@@ -3114,6 +3114,39 @@ const heroes = {
       }
     }
   },
+  yulha: {
+    name: 'Lawbringer Veritte',
+    element: element.earth,
+    classType: classType.knight,
+    baseAtk: 744,
+    baseHP: 6715,
+    baseDef: 655,
+    form: [elements.caster_max_hp, elements.caster_hp, elements.caster_hp_increase],
+    barrier: () => elements.caster_max_hp.value() * 0.35,
+    skills: {
+      s1: {
+        hpScaling: true,
+        rate: 0.5,
+        pow: 1,
+        flat: () => elements.caster_max_hp.value() * 0.1,
+        flatTip: () => ({caster_max_hp: 10}),
+        enhance: [0.05, 0, 0.1, 0, 0.15],
+        single: true,
+      },
+      s3: {
+        hpScaling: true,
+        noCrit: true,
+        soulburn: true,
+        rate: 0.5,
+        pow: 1,
+        flat: (soulburn) => (soulburn ? 0.42 : 0.31) * Math.max(elements.caster_max_hp.value() - elements.caster_hp.value(), 0),
+        flatTip: (soulburn) => ({ caster_lost_hp: soulburn ? 42 : 31 }),
+        penetrate: () => 1.0,
+        noTrans: true,
+        single: true,
+      }
+    }
+  },
   lorina: {
     name: 'Layla',
     element: element.dark,
@@ -3479,6 +3512,22 @@ const heroes = {
         multTip: () => ({ caster_lost_hp_pc: 20 }),
         enhance: [0.1, 0, 0, 0, 0.15],
         aoe: true,
+      }
+    }
+  },
+  sinful_angelica: {
+    name: 'Noir',
+    element: element.dark,
+    classType: classType.soul_weaver,
+    baseAtk: 544,
+    baseHP: 4435,
+    baseDef: 655,
+    skills: {
+      s1: {
+        rate: 1,
+        pow: 0.95,
+        enhance: [0.05, 0.05, 0, 0.05, 0, 0.1, 0.1],
+        single: true,
       }
     }
   },
@@ -5913,6 +5962,44 @@ seaside_bellona: {
         flatTip: () => ({ caster_defense: 70, per_stack: 10 }),
         enhance: [0.05, 0.05, 0, 0.1, 0.15],
         single: true,
+      }
+    }
+  },
+  roy_mustang: {
+    name: 'Wanderer Apathy',
+    element: element.fire,
+    classType: classType.mage,
+    baseAtk: 1070,
+    baseHP: 3828,
+    baseDef: 645,
+    form: [elements.caster_has_flame_alchemist, elements.nb_targets],
+    atkUp: () => elements.caster_has_flame_alchemist.value() ? 1.2 : 1,
+    skills: {
+      s1: {
+        rate: 0.8,
+        pow: 1,
+        penetrate: () => 0.5,
+        enhance: [0.05, 0.05, 0.05, 0.05, 0.1],
+        single: true,
+      },
+      s3: {
+        rate: 1.2,
+        pow: 0.9,
+        mult: () => {
+          switch (elements.nb_targets.value()) {
+          case 3:
+            return 1.2;
+          case 2:
+            return 1.4;
+          case 1:
+            return 1.6;
+          default:
+            return 1;
+          }
+        },
+        multTip: () => ({per_fewer_target: 20}),
+        enhance: [0.05, 0.05, 0.05, 0.1, 0.15],
+        aoe: true,
       }
     }
   },

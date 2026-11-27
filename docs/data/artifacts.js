@@ -145,6 +145,18 @@ const artifacts = {
       return (elements.nonattack_used.value() ? input : 0);
     }
   },
+  sphere_of_sadism: {
+    id: 'sphere_of_sadism',
+    name: 'Gentle Interrogation',
+    image: 'Gentle Interrogation',
+    form: [elements.caster_has_barrier],
+    scale: [0.1, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19, 0.2],
+    type: artifactDmgType.damage,
+    exclusive: classType.knight,
+    value: (input) => {
+      return (elements.caster_has_barrier.value() ? input : 0);
+    }
+  },
   portrait_of_the_saviors: {
     id: 'portrait_of_the_saviors',
     name: 'Hello, Loyal Customer!',
@@ -161,6 +173,14 @@ const artifacts = {
     form: [elements.extra_attack_skill_stack_4],
     exclusive: classType.warrior,
     value: (artiScale) => elements.extra_attack_skill_stack_4.value() * artiScale
+  },
+  ignition_cloth_gloves: {
+    id: 'ignition_cloth_gloves',
+    name: 'Lonely Reunion',
+    image: 'Lonely Reunion',
+    type: artifactDmgType.attack,
+    scale: [0.07, 0.077, 0.084, 0.091, 0.098, 0.105, 0.112, 0.119, 0.126, 0.133, 0.14],
+    exclusive: classType.mage,
   },
   draco_plate: {
     id: 'draco_plate',
@@ -192,7 +212,6 @@ const artifacts = {
     scale: [0.08, 0.088, 0.096, 0.104, 0.112, 0.12, 0.128, 0.136, 0.144, 0.152, 0.16],
     type: artifactDmgType.damage,
     exclusive: classType.thief,
-    applies: (skill) => getSkillType(skill) === skillTypes.single,
     form: [elements.target_hp_pc],
     value: (artiScale) => {
       if (elements.target_hp_pc.value() > 50) return artiScale * 1.8;
