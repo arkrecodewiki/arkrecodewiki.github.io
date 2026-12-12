@@ -209,7 +209,7 @@ const artifacts = {
     id: 'hostess_of_the_banquet',
     name: 'Moment\'s Possession',
     image: 'Moments Possession',
-    scale: [0.08, 0.088, 0.096, 0.104, 0.112, 0.12, 0.128, 0.136, 0.144, 0.152, 0.16],
+    scale: [0.05, 0.055, 0.06, 0.065, 0.07, 0.075, 0.08, 0.085, 0.09, 0.095, 0.1],
     type: artifactDmgType.damage,
     exclusive: classType.thief,
     form: [elements.target_hp_pc],
