@@ -3226,6 +3226,7 @@ const heroes = {
         flat: (soulburn) => (soulburn ? 0.42 : 0.31) * Math.max(elements.caster_max_hp.value() - elements.caster_hp.value(), 0),
         flatTip: (soulburn) => ({ caster_lost_hp: soulburn ? 42 : 31 }),
         penetrate: () => 1.0,
+        enhance: [0.05, 0.05, 0, 0.1, 0.1],
         noTrans: true,
         single: true,
       }
